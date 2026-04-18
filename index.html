@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Уютная кухня</title>
+    <link rel="stylesheet" href="main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app">
+        <header class="header">
+            <div class="logo">
+                <div class="logo__images">
+                    <img id="heroImg" src="./public/svg/logo.svg" alt="logo">
+                </div>
+                <div class="logo__text">
+                    <span>Уютная</span>
+                    <span>кухня</span>
+                </div>
+            </div>
+            <nav class="nav">
+                <a href="#"><span>Меню</span></a>
+                <a href="#booking-form"><span>К бронированию</span></a>
+            </nav>
+        </header>
+        <main class="main">
+            <section class="hero">
+                <picture>
+                    <source media="(min-width: 960px)" srcset="./public/png/heroImgDesctop.png">
+                    <source media="(max-width: 959px)" srcset="./public/png/heroImgMobile.png">
+                    <img class="hero__image" id="heroImg" src="./public/png/heroImgMobile.png" alt="logo">
+                </picture>
+                <h1 class="hero__title">Домашняя кухня в центре города</h1>
+                <p class="hero__sub-title">Бронируйте стол онлайн — мы подготовим всё к вашему приходу.</p>
+                <button class="hero__button" id="hero-book-btn">Забронировать стол</button>
+            </section>
+            <div class="intro-line">
+                <p>Нравится атмосфера?</p><a href="#booking-form">перейти к форме бронирования</a>
+            </div>
+            <section class="gallery">
+                <div class="gallery__slider-row">
+                    <button class="gallery__left-button"><</button>
+                        <div class="gallery__images">
+                            <div class="gallery__image"><img src="./public/png/c1.png" alt="first image"></div>
+                            <div class="gallery__image"><img src="./public/png/c2.png" alt="second image"></div>
+                            <div class="gallery__image"><img src="./public/png/c3.png" alt="third image"></div>
+                        </div>
+                    <button class="gallery__right-button">></button>
+                </div>
+                <div class="gallery__dots-row">
+                    <button id="dot_1" class="gallery__dot gallery__selected-dot"></button>
+                    <button id="dot_2" class="gallery__dot"></button>
+                    <button id="dot_3" class="gallery__dot"></button>
+                    <button id="dot_4" class="gallery__dot"></button>
+                    <button id="dot_5" class="gallery__dot"></button>
+                    <button id="dot_6" class="gallery__dot"></button>
+                    <button id="dot_7" class="gallery__dot"></button>
+                    <button id="dot_8" class="gallery__dot"></button>
+                    <button id="dot_9" class="gallery__dot"></button>
+                </div>
+            </section>
+            <section class="faq">
+                <h2 class="faq__title">Частые вопросы</h2>
+                <div class="faq__questions">
+                    <details class="faq__details">
+                        <summary class="faq__summary">Часы работы</summary>
+                        <p class="faq__text">Пн–Чт 10:00–22:00 · Пт–Сб 10:00–23:00 · Вс 11:00–21:00</p>
+                    </details>
+                    <details class="faq__details">
+                        <summary class="faq__summary">Как добраться</summary>
+                        <p class="faq__text">м. Тверская, 5 минут пешком. Вход со двора, домофон 42.</p>
+                    </details>
+                    <details class="faq__details">
+                        <summary class="faq__summary">Детям и особые пожелания</summary>
+                        <p class="faq__text">Детское меню и стульчики. Сообщите об аллергиях в форме бронирования.</p>
+                    </details>
+                </div>
+            </section>
+
+            <form class="form" id="booking-form" novalidate>
+                <h2 class="form__title">Бронирование стола</h2>
+                <p class="form__sub-title">Заполните поля — перезвоним для подтверждения.</p>
+
+                <div class="form__group">
+                    <label class="form__label">Имя</label>
+                    <input class="form__input" type="text" name="name" placeholder="" 
+                        data-validate="name" required>
+                    <span class="form__error" id="error-name"></span>
+                </div>
+
+                <div class="form__group">
+                    <label class="form__label">Фамилия</label>
+                    <input class="form__input" type="text" name="surname" placeholder="" 
+                        data-validate="surname" required>
+                    <span class="form__error" id="error-surname"></span>
+                </div>
+
+                <div class="form__group">
+                    <label class="form__label">Email</label>
+                    <input class="form__input" type="email" name="email" placeholder="" 
+                        data-validate="email" required>
+                    <span class="form__error" id="error-email"></span>
+                </div>
+
+                <div class="form__group">
+                    <label class="form__label">Телефон</label>
+                    <input class="form__input" type="tel" name="phone" placeholder="+7 (___) ___-__-__" 
+                        data-validate="phone" required>
+                    <span class="form__error" id="error-phone"></span>
+                </div>
+
+                <button class="form__button" type="submit" id="submitBtn" disabled>Отправить</button>
+            </form>
+        </main>
+    </div>
+    <section class="pop-up">
+        <div class="pop-up__card">
+            <h2 class="pop-up__title">Заявка отправлена</h2>
+            <p class="pop-up__sub-title">Спасибо! Мы свяжемся с Вами в ближайшее время для подтверждения брони.</p>
+            <button class="pop-up__button" id="closePopUpBtn">Закрыть</button>
+        </div>
+    </section>
+</body>
+
+<script src="./main.js"></script>
+
+</html>
